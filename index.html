@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 :root {
@@ -308,10 +307,11 @@ main { padding: 16px; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: transform 0.2s;
+  transition: transform 0.2s, opacity 0.2s;
 }
 
 .btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
 .btn-secondary {
   width: 100%;
@@ -323,44 +323,6 @@ main { padding: 16px; }
   font-weight: 700;
   font-size: 12px;
   cursor: pointer;
-}
-
-.upi-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.upi-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-md);
-  padding: 10px 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 800;
-  transition: all 0.2s;
-}
-
-.upi-card:hover {
-  border-color: var(--purple-main);
-  background: var(--purple-light);
-}
-
-.upi-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: 900;
-  color: #fff;
 }
 
 .trust-grid {
@@ -502,28 +464,14 @@ main { padding: 16px; }
   display: block;
 }
 
-.qr-container {
-  background: #ffffff;
+.gateway-box {
+  background: var(--purple-light);
   border: 1px solid var(--card-border);
   border-radius: 18px;
   padding: 16px;
-  text-align: center;
-  margin: 12px 0;
+  margin: 12px 0 16px;
+  text-align: left;
 }
-
-.qr-box {
-  width: 180px;
-  height: 180px;
-  margin: 10px auto;
-  display: grid;
-  place-items: center;
-  background: #fff;
-  padding: 8px;
-  border-radius: 14px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-}
-
-.qr-box img { width: 100%; height: 100%; object-fit: contain; }
 
 .status-pill {
   display: inline-flex;
@@ -535,11 +483,6 @@ main { padding: 16px; }
   font-weight: 800;
   text-transform: capitalize;
 }
-
-.status-pill.pending, .status-pill.pendingverification { background: #fff8e6; color: #b78103; }
-.status-pill.inprogress, .status-pill.in-progress { background: #e0f2fe; color: #0284c7; }
-.status-pill.completed { background: #e6f9f0; color: #129a63; }
-.status-pill.failed, .status-pill.declined { background: #ffe4e6; color: #e11d48; }
 </style>
 </head>
 <body>
@@ -575,7 +518,7 @@ main { padding: 16px; }
         <div class="hero-cube-art">GS</div>
         <span class="badge-pill">INSTANT DELIVERY</span>
         <h2>Boost Your Social Media <span class="text-gradient">Growth</span></h2>
-        <p>Real Engagement · Instant Start · Telegram Verified</p>
+        <p>Real Engagement · Instant Start · Auto UPI Gateway</p>
         <button class="btn-primary" style="width: auto; padding: 10px 18px;" onclick="navigateTo('services')">
           Get Started &nbsp;→
         </button>
@@ -585,7 +528,7 @@ main { padding: 16px; }
         <div class="trust-item"><span>⚡</span>Fast</div>
         <div class="trust-item"><span>◉</span>24/7</div>
         <div class="trust-item"><span>♢</span>Secure</div>
-        <div class="trust-item"><span>✓</span>Easy</div>
+        <div class="trust-item"><span>✓</span>Auto UPI</div>
       </div>
 
       <div class="section-title">
@@ -613,9 +556,9 @@ main { padding: 16px; }
 
       <div class="glass-card">
         <h4 style="font-size:13px; margin-bottom:8px;">Why Choose Gojo SMM Store?</h4>
-        <div class="summary-line"><span>Automatic Admin Bot Alerts</span><strong>✓</strong></div>
-        <div class="summary-line"><span>Instant Order Processing</span><strong>✓</strong></div>
-        <div class="summary-line"><span>QRPayments & UPI Live Payments</span><strong>✓</strong></div>
+        <div class="summary-line"><span>Automatic QRPayments & UPI Checkout</span><strong>✓</strong></div>
+        <div class="summary-line"><span>Instant Webhook Verification</span><strong>✓</strong></div>
+        <div class="summary-line"><span>Fast Order Processing</span><strong>✓</strong></div>
       </div>
     </section>
 
@@ -700,87 +643,44 @@ main { padding: 16px; }
         </div>
       </div>
 
-      <button class="btn-primary" onclick="proceedToPayment()">Proceed to Payment →</button>
+      <button class="btn-primary" onclick="proceedToPayment()">Proceed to Automatic Payment →</button>
     </section>
 
-    <!-- 5. PAYMENT SCREEN -->
+    <!-- 5. AUTOMATIC PAYMENT SCREEN -->
     <section class="screen" id="payment">
       <div class="title-bar">
         <div class="back-btn" onclick="navigateTo('summary')">‹</div>
-        <h2>Payment</h2>
+        <h2>Automatic Payment</h2>
       </div>
 
       <div class="glass-card" style="text-align:center;">
-        <span class="badge-pill">QRPAYMENTS & UPI PAYMENT</span>
-        <p style="font-size:10px; color:var(--text-muted); margin-bottom:10px;">Pay instantly via QRPayments or scan UPI QR code</p>
+        <span class="badge-pill">QRPAYMENTS AUTO UPI GATEWAY</span>
+        <h3 style="font-size:15px; font-weight:800; margin-top:4px; margin-bottom:4px;">Pay via GPay, PhonePe, Paytm or Any UPI</h3>
+        <p style="font-size:10px; color:var(--text-muted); margin-bottom:12px;">
+          No manual UTR needed. Payment status updates automatically via QRPayments webhook.
+        </p>
 
-        <!-- QRPAYMENTS GATEWAY BUTTON -->
-        <button class="btn-primary" id="btnQrPayments" style="margin-bottom:12px; background: linear-gradient(95deg, #2b84ea 0%, #1b5ec2 100%);" onclick="payWithQRPayments()">
-          💳 Pay Instantly via QRPayments
+        <div class="gateway-box">
+          <div class="summary-line"><span>Order ID</span><strong id="payOrderId">-</strong></div>
+          <div class="summary-line"><span>Service</span><strong id="payServiceName" style="max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-</strong></div>
+          <div class="summary-line"><span>Amount to Pay</span><strong class="total" id="payAmount">₹0.00</strong></div>
+          <div class="summary-line"><span>Gateway</span><strong>QRPayments (Auto)</strong></div>
+        </div>
+
+        <button class="btn-primary" id="btnQrPayments" style="margin-bottom:10px; background: linear-gradient(95deg, #2b84ea 0%, #7546f4 100%);" onclick="payWithQRPayments()">
+          ⚡ Pay Now with UPI (GPay / PhonePe / Paytm)
         </button>
 
-        <div class="qr-container">
-          <div id="qrcodeBox" class="qr-box"></div>
-          <div style="margin-top:8px;">
-            <div class="summary-line"><span>Amount to Pay</span><strong class="total" id="payAmount">₹0.00</strong></div>
-            <div class="summary-line"><span>UPI ID</span><strong>pratikraj10107@okaxis</strong></div>
-            <div class="summary-line"><span>Receiver Name</span><strong>Gojo SMM Store</strong></div>
-          </div>
-        </div>
-
-        <span class="step-indicator" style="text-align:left; margin-top:12px;">OR CHOOSE UPI APP TO PAY</span>
-        <div class="upi-grid">
-          <div class="upi-card" onclick="payWithSpecificApp('gpay')">
-            <div class="upi-icon" style="background:#4285F4;">G</div>
-            Google Pay
-          </div>
-          <div class="upi-card" onclick="payWithSpecificApp('phonepe')">
-            <div class="upi-icon" style="background:#5f259f;">P</div>
-            PhonePe
-          </div>
-          <div class="upi-card" onclick="payWithSpecificApp('paytm')">
-            <div class="upi-icon" style="background:#00baf2;">P</div>
-            Paytm
-          </div>
-          <div class="upi-card" onclick="payWithSpecificApp('fampay')">
-            <div class="upi-icon" style="background:#ffdd00; color:#000;">F</div>
-            FamPay
-          </div>
-        </div>
-
-        <button class="btn-primary" style="margin-bottom:8px;" onclick="openUPIDeepLink()">All UPI Apps / Auto Selector ↗</button>
-        <button class="btn-secondary" onclick="navigateTo('utr')">I HAVE PAID — VERIFY PAYMENT</button>
+        <button class="btn-secondary" id="btnRefreshStatus" onclick="refreshActiveOrderStatus()">
+          🔄 Check Payment Status
+        </button>
       </div>
     </section>
 
-    <!-- 6. UTR VERIFICATION SCREEN -->
-    <section class="screen" id="utr">
-      <div class="title-bar">
-        <div class="back-btn" onclick="navigateTo('payment')">‹</div>
-        <h2>Verify Payment</h2>
-      </div>
-
-      <div class="glass-card" style="text-align:center;">
-        <div style="font-size:32px; margin-bottom:6px;">🧾</div>
-        <h3 style="font-size:15px; font-weight:800; margin-bottom:2px;">Enter 12-Digit UTR</h3>
-        <p style="font-size:10px; color:var(--text-muted); margin-bottom:12px;">Enter the 12-digit Ref / UTR No shown in your UPI app after payment.</p>
-
-        <div class="summary-line"><span>Order ID</span><strong id="utrDisplayOrderId">-</strong></div>
-        <div class="summary-line"><span>Amount</span><strong id="utrDisplayAmount">₹0.00</strong></div>
-
-        <div class="form-group" style="text-align:left; margin-top:12px;">
-          <label>12-Digit UTR Number</label>
-          <input type="text" class="form-control" id="utrNumberInput" maxlength="12" placeholder="e.g. 123456789012" oninput="this.value=this.value.replace(/\D/g,'')">
-        </div>
-
-        <button class="btn-primary" id="btnSubmitUTR" onclick="submitUTRVerification()">Submit Order & Verify →</button>
-      </div>
-    </section>
-
-    <!-- 7. TRACK ORDER SCREEN -->
+    <!-- 6. TRACK ORDER SCREEN -->
     <section class="screen" id="tracking">
       <div class="title-bar">
-        <div class="back-btn" onclick="navigateTo('home')">‹</div>
+        <div class="back-btn" onclick="navigateTo('orders')">‹</div>
         <h2>Track Order</h2>
       </div>
 
@@ -790,7 +690,7 @@ main { padding: 16px; }
             <span style="font-size:9px; color:var(--text-muted); font-weight:800;">ORDER ID</span>
             <h4 id="trackOrderId" style="font-size:15px; font-weight:900;">#GS-000000</h4>
           </div>
-          <span class="status-pill pending" id="trackStatusPill" style="background:#fff8e6; color:#b78103;">Pending Verification</span>
+          <span class="status-pill" id="trackStatusPill">Pending</span>
         </div>
 
         <div class="summary-line"><span>Service</span><strong id="trackServiceName">-</strong></div>
@@ -798,17 +698,18 @@ main { padding: 16px; }
         <div class="summary-line"><span>Amount</span><strong id="trackAmount">₹0.00</strong></div>
 
         <div style="background:var(--purple-light); padding:14px; border-radius:16px; margin:14px 0; text-align:center;">
-          <div style="font-size:24px; margin-bottom:4px;">✨</div>
-          <p style="font-size:12px; font-weight:700; color:var(--text-primary); line-height:1.5;">
-            Order received, it's completed soon. Check order in Orders tab.
+          <div style="font-size:24px; margin-bottom:4px;">⚡</div>
+          <p id="trackMessage" style="font-size:12px; font-weight:700; color:var(--text-primary); line-height:1.5;">
+            Payment & order status sync automatically with QRPayments.
           </p>
         </div>
 
+        <button class="btn-primary" style="margin-bottom:8px;" onclick="refreshActiveOrderStatus()">🔄 Sync Status Now</button>
         <button class="btn-secondary" onclick="openSupportWhatsApp()">Contact WhatsApp Support</button>
       </div>
     </section>
 
-    <!-- 8. ORDER HISTORY SCREEN -->
+    <!-- 7. ORDER HISTORY SCREEN -->
     <section class="screen" id="orders">
       <div class="title-bar">
         <h2>Order History</h2>
@@ -816,7 +717,7 @@ main { padding: 16px; }
       <div id="ordersList" class="services-list"></div>
     </section>
 
-    <!-- 9. PROFILE SCREEN -->
+    <!-- 8. PROFILE SCREEN -->
     <section class="screen" id="profile">
       <div class="title-bar">
         <h2>Profile</h2>
@@ -855,15 +756,9 @@ main { padding: 16px; }
 
 <script>
 /* =========================================================
-   QRPAYMENTS PAYMENT GATEWAY CONFIGURATION
-   https://www.qrpayments.in/account/developers
+   BACKEND CONFIGURATION (RENDER)
    ========================================================= */
-const QRPAYMENTS_API_KEY = "sk_live_lKNY1f74kGHt4gM2F3dkSsDV4hFdu4qqK6NOGUMr";
-const QRPAYMENTS_CREATE_ORDER_URL = "https://www.qrpayments.in/api/v1/orders";
-
-/* Telegram Admin Bot Setup */
-const TELEGRAM_BOT_TOKEN = "8815712815:AAEgcd5OAN2T3o8sHUahmOg7X7v_9dwMNRk";
-const TELEGRAM_CHAT_ID = "6859793726";
+const BACKEND_URL = "https://gojo-smm-backend.onrender.com";
 
 /* Updated Catalogue Data */
 const catalogue = [
@@ -885,7 +780,29 @@ window.addEventListener('DOMContentLoaded', () => {
   renderServices();
   renderOrdersHistory();
   updateProfileStats();
+  handlePaymentReturn();
 });
+
+function saveOrdersToStorage() {
+  localStorage.setItem('gojo_orders', JSON.stringify(savedOrders));
+}
+
+function upsertOrder(orderObj) {
+  savedOrders = savedOrders.filter(o => o.id !== orderObj.id);
+  savedOrders.unshift({ ...orderObj });
+  saveOrdersToStorage();
+}
+
+function getStatusBadgeStyle(statusText) {
+  const s = (statusText || '').toLowerCase();
+  if (s.includes('paid') || s.includes('completed') || s.includes('success')) {
+    return 'background:#e6f9f0; color:#129a63;';
+  }
+  if (s.includes('fail') || s.includes('expire') || s.includes('cancel') || s.includes('decline')) {
+    return 'background:#ffe4e6; color:#e11d48;';
+  }
+  return 'background:#fff8e6; color:#b78103;';
+}
 
 function navigateTo(screenId) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -895,9 +812,8 @@ function navigateTo(screenId) {
     item.classList.toggle('active', item.dataset.target === screenId);
   });
 
-  if (screenId === 'utr' && activeOrder) {
-    document.getElementById('utrDisplayOrderId').innerText = '#' + activeOrder.id;
-    document.getElementById('utrDisplayAmount').innerText = `₹${activeOrder.finalTotal.toFixed(2)}`;
+  if (screenId === 'orders') {
+    renderOrdersHistory();
   }
 
   window.scrollTo(0, 0);
@@ -959,7 +875,7 @@ function calculateOrderTotal() {
   if (!data) return;
 
   const qtyInput = document.getElementById('orderQuantity');
-  let qty = parseInt(qtyInput.value) || 0;
+  const qty = parseInt(qtyInput.value) || 0;
 
   document.getElementById('ratePerK').innerText = `₹${data.rate}.00 / 1K`;
   document.getElementById('minQty').innerText = data.min.toLocaleString('en-IN');
@@ -985,8 +901,7 @@ function proceedToSummary() {
     link: link,
     quantity: qty,
     finalTotal: subtotal,
-    status: 'Pending Verification',
-    utr: ''
+    status: 'Pending Payment'
   };
 
   document.getElementById('sumPlatform').innerText = activeOrder.platform;
@@ -1000,20 +915,20 @@ function proceedToSummary() {
 }
 
 function proceedToPayment() {
+  if (!activeOrder) return;
+  document.getElementById('payOrderId').innerText = '#' + activeOrder.id;
+  document.getElementById('payServiceName').innerText = `${activeOrder.platform} - ${activeOrder.service}`;
   document.getElementById('payAmount').innerText = `₹${activeOrder.finalTotal.toFixed(2)}`;
-  generateQRCode();
+  upsertOrder(activeOrder);
+  renderOrdersHistory();
+  updateProfileStats();
   navigateTo('payment');
 }
 
-/* QRPayments Payment Gateway Integration */
+/* Automatic QRPayments Checkout via Backend */
 async function payWithQRPayments() {
   if (!activeOrder) {
     alert("No active order found!");
-    return;
-  }
-
-  if (!QRPAYMENTS_API_KEY) {
-    alert("Please set your valid QRPayments API Key first!");
     return;
   }
 
@@ -1026,196 +941,154 @@ async function payWithQRPayments() {
   const btn = document.getElementById('btnQrPayments');
   const originalText = btn.innerHTML;
   btn.disabled = true;
-  btn.innerHTML = "⏳ Creating QRPayments Link...";
+  btn.innerHTML = "⏳ Generating Automatic Payment Link...";
 
   try {
-    const response = await fetch(QRPAYMENTS_CREATE_ORDER_URL, {
+    const returnUrl = new URL(window.location.href);
+    returnUrl.searchParams.set("order_id", activeOrder.id);
+
+    const response = await fetch(`${BACKEND_URL}/api/create-payment`, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${QRPAYMENTS_API_KEY}`,
-        "x-api-key": QRPAYMENTS_API_KEY
+        "Content-Type": "application/json"
       },
       body: JSON.stringify({
         order_id: activeOrder.id,
         amount: amount,
-        currency: "INR",
-        customer_name: "Gojo SMM Store User",
-        customer_email: "user@gojosmmstore.com",
-        customer_mobile: "9234644481",
-        remark: `${activeOrder.service} (${activeOrder.quantity})`,
-        redirect_url: window.location.href
+        service: activeOrder.service,
+        quantity: activeOrder.quantity,
+        link: activeOrder.link,
+        redirect_url: returnUrl.toString()
       })
     });
 
     const result = await response.json();
-    const paymentUrl =
-      result?.payment_url ||
-      result?.checkout_url ||
-      result?.url ||
-      result?.data?.payment_url ||
-      result?.data?.checkout_url ||
-      result?.data?.url;
 
-    const upiIntent =
-      result?.upi_intent ||
-      result?.upi_url ||
-      result?.data?.upi_intent ||
-      result?.data?.upi_url;
-
-    if (paymentUrl) {
-      window.location.href = paymentUrl;
+    if (result?.ok && result?.payment_url) {
+      activeOrder.status = "Awaiting UPI Payment";
+      upsertOrder(activeOrder);
+      renderOrdersHistory();
+      window.location.href = result.payment_url;
       return;
     }
 
-    if (upiIntent) {
-      const box = document.getElementById('qrcodeBox');
-      box.innerHTML = '';
-      if (window.QRCode) {
-        new QRCode(box, {
-          text: upiIntent,
-          width: 160,
-          height: 160,
-          colorDark: '#171827',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.H
-        });
-      }
-      box.dataset.uri = upiIntent;
-      window.location.href = upiIntent;
-      return;
-    }
-
-    alert("QRPayments Error: " + (result?.message || result?.error || "Unable to initialize payment. Please check API endpoint in qrpayments.in/account/developers."));
+    alert("Payment Error: " + (result?.error || "Unable to create QRPayments order."));
   } catch (err) {
-    console.error("QRPayments Error:", err);
-    alert("QRPayments Connection Error: Browser blocked direct API call (CORS) or endpoint mismatch. Please use QR / UPI below and submit UTR.");
+    console.error("Create payment request failed:", err);
+    alert("Could not reach payment server. Please check if your Render backend is live.");
   } finally {
     btn.disabled = false;
     btn.innerHTML = originalText;
   }
 }
 
-function generateQRCode() {
-  const box = document.getElementById('qrcodeBox');
-  box.innerHTML = '';
-
-  const upiURI = `upi://pay?pa=pratikraj10107@okaxis&pn=Gojo%20SMM%20Store&am=${activeOrder.finalTotal.toFixed(2)}&cu=INR&tn=${encodeURIComponent(activeOrder.id)}`;
-
-  if (window.QRCode) {
-    new QRCode(box, {
-      text: upiURI,
-      width: 160,
-      height: 160,
-      colorDark: '#171827',
-      colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.H
-    });
+async function fetchBackendOrderStatus(orderId) {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/order-status/${encodeURIComponent(orderId)}`);
+    const data = await res.json();
+    if (res.ok && data?.ok && data?.order) {
+      return data.order;
+    }
+  } catch (err) {
+    console.error("Status check error:", err);
   }
-  box.dataset.uri = upiURI;
+  return null;
 }
 
-function openUPIDeepLink() {
-  const uri = document.getElementById('qrcodeBox').dataset.uri;
-  if (uri) window.location.href = uri;
-}
-
-function payWithSpecificApp(appName) {
-  const am = activeOrder ? activeOrder.finalTotal.toFixed(2) : "0.00";
-  const tn = activeOrder ? encodeURIComponent(activeOrder.id) : "Order";
-  const pn = encodeURIComponent("Gojo SMM Store");
-
-  let pa = "pratikraj10107@okaxis";
-  if (appName === 'gpay') {
-    pa = "pratikraj10107@okaxis";
-  } else if (appName === 'phonepe') {
-    pa = "9234644481-3@ybl";
-  } else if (appName === 'paytm') {
-    pa = "9234644481@ptyes";
-  } else if (appName === 'fampay') {
-    pa = "9234644481@fam";
-  }
-
-  const standardUpiUri = `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`;
-  window.location.href = standardUpiUri;
-}
-
-function submitUTRVerification() {
-  const utr = document.getElementById('utrNumberInput').value.trim();
-  if (utr.length !== 12) {
-    alert('Please enter a valid 12-digit UTR number!');
+async function refreshActiveOrderStatus() {
+  const targetOrder = activeOrder || savedOrders[0];
+  if (!targetOrder) {
+    alert("No order found to check.");
     return;
   }
 
-  activeOrder.utr = utr;
+  const backendOrder = await fetchBackendOrderStatus(targetOrder.id);
+  if (backendOrder && backendOrder.status) {
+    targetOrder.status = backendOrder.status;
+    activeOrder = targetOrder;
+    upsertOrder(targetOrder);
+    renderOrdersHistory();
+    updateProfileStats();
+    updateTrackScreen();
 
-  savedOrders = savedOrders.filter(o => o.id !== activeOrder.id);
-  savedOrders.unshift({...activeOrder});
-  localStorage.setItem('gojo_orders', JSON.stringify(savedOrders));
-
-  sendTelegramAdminAlert(activeOrder, utr);
-
-  if (window.confetti) {
-    confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
+    if ((backendOrder.status || '').toLowerCase().includes('paid') && window.confetti) {
+      confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
+    }
+    alert(`Order #${targetOrder.id} Status: ${targetOrder.status}`);
+  } else {
+    updateTrackScreen();
+    alert(`Current Status for #${targetOrder.id}: ${targetOrder.status || 'Pending'}`);
   }
-
-  updateTrackScreen();
-  renderOrdersHistory();
-  updateProfileStats();
-  navigateTo('tracking');
 }
 
-function sendTelegramAdminAlert(order, utr) {
-  const message = `🚨 *NEW GOJO SMM STORE ORDER!*
+async function handlePaymentReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const returnedOrderId = params.get("order_id");
+  const returnedStatus = params.get("status");
 
-📌 *Order ID:* \`${order.id}\`
-📱 *Service:* ${order.platform} - ${order.service}
-🔢 *Quantity:* ${order.quantity.toLocaleString('en-IN')}
-💰 *Amount:* ₹${order.finalTotal.toFixed(2)}
-🔗 *Link:* ${order.link}
-🧾 *UTR / Payment ID:* \`${utr}\``;
+  if (!returnedOrderId && !savedOrders.length) return;
 
-  const inlineKeyboard = {
-    inline_keyboard: [
-      [
-        { text: "⏳ In Progress", callback_data: `status_inprogress_${order.id}` },
-        { text: "✅ Complete", callback_data: `status_completed_${order.id}` }
-      ],
-      [
-        { text: "❌ Cancel / Failed", callback_data: `status_failed_${order.id}` }
-      ]
-    ]
-  };
+  const targetId = returnedOrderId || savedOrders[0].id;
+  let localOrder = savedOrders.find(o => o.id === targetId);
 
-  const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+  if (!localOrder && returnedOrderId) {
+    localOrder = {
+      id: returnedOrderId,
+      platform: "SMM",
+      service: "Gojo SMM Order",
+      link: "-",
+      quantity: 0,
+      finalTotal: Number(params.get("amount")) || 0,
+      status: returnedStatus || "Pending"
+    };
+  }
 
-  fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: TELEGRAM_CHAT_ID,
-      text: message,
-      parse_mode: 'Markdown',
-      reply_markup: inlineKeyboard
-    })
-  }).catch(err => console.error("Telegram Error:", err));
+  if (localOrder) {
+    if (returnedStatus && !localOrder.status) {
+      localOrder.status = returnedStatus;
+    }
+    const backendOrder = await fetchBackendOrderStatus(localOrder.id);
+    if (backendOrder && backendOrder.status) {
+      localOrder.status = backendOrder.status;
+    }
+    activeOrder = localOrder;
+    upsertOrder(localOrder);
+    renderOrdersHistory();
+    updateProfileStats();
+
+    if (returnedOrderId) {
+      updateTrackScreen();
+      navigateTo('tracking');
+      if ((localOrder.status || '').toLowerCase().includes('paid') && window.confetti) {
+        confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
+      }
+    }
+  }
 }
 
 function updateTrackScreen() {
   if (!activeOrder) return;
+  const statusText = activeOrder.status || 'Pending';
+
   document.getElementById('trackOrderId').innerText = '#' + activeOrder.id;
   document.getElementById('trackServiceName').innerText = `${activeOrder.platform} - ${activeOrder.service}`;
-  document.getElementById('trackLink').innerText = activeOrder.link;
-  document.getElementById('trackAmount').innerText = `₹${activeOrder.finalTotal.toFixed(2)}`;
+  document.getElementById('trackLink').innerText = activeOrder.link || '-';
+  document.getElementById('trackAmount').innerText = `₹${Number(activeOrder.finalTotal || 0).toFixed(2)}`;
+
   const pill = document.getElementById('trackStatusPill');
   if (pill) {
-    pill.innerText = activeOrder.status || 'Pending Verification';
-    if (activeOrder.status && activeOrder.status.includes('Paid')) {
-      pill.style.background = '#e6f9f0';
-      pill.style.color = '#129a63';
+    pill.innerText = statusText;
+    pill.style.cssText = getStatusBadgeStyle(statusText);
+  }
+
+  const msg = document.getElementById('trackMessage');
+  if (msg) {
+    if (statusText.toLowerCase().includes('paid')) {
+      msg.innerText = "Payment auto-verified via QRPayments! Your order is being processed.";
+    } else if (statusText.toLowerCase().includes('fail') || statusText.toLowerCase().includes('expire')) {
+      msg.innerText = "Payment was not completed or expired. You can place a new order anytime.";
     } else {
-      pill.style.background = '#fff8e6';
-      pill.style.color = '#b78103';
+      msg.innerText = "Waiting for QRPayments confirmation. Tap 'Sync Status Now' after paying.";
     }
   }
 }
@@ -1223,27 +1096,44 @@ function updateTrackScreen() {
 function renderOrdersHistory() {
   const container = document.getElementById('ordersList');
   if (savedOrders.length === 0) {
-    container.innerHTML = '<div class="glass-card" style="text-align:center; font-size:11px; color:var(--text-muted);">No orders submitted yet.</div>';
+    container.innerHTML = '<div class="glass-card" style="text-align:center; font-size:11px; color:var(--text-muted);">No orders placed yet.</div>';
     return;
   }
 
-  container.innerHTML = savedOrders.map(o => `
-    <div class="glass-card">
-      <div class="summary-line">
-        <strong style="font-size:12px;">${o.service}</strong>
-        <span class="status-pill pending" style="${o.status && o.status.includes('Paid') ? 'background:#e6f9f0; color:#129a63;' : 'background:#fff8e6; color:#b78103;'}">${o.status || 'Pending Verification'}</span>
+  container.innerHTML = savedOrders.map(o => {
+    const statusText = o.status || 'Pending';
+    return `
+      <div class="glass-card" onclick="openOrderTracking('${o.id}')" style="cursor:pointer;">
+        <div class="summary-line">
+          <strong style="font-size:12px;">${o.service}</strong>
+          <span class="status-pill" style="${getStatusBadgeStyle(statusText)}">${statusText}</span>
+        </div>
+        <div class="summary-line"><span>Order ID</span><strong>#${o.id}</strong></div>
+        <div class="summary-line"><span>Quantity</span><strong>${Number(o.quantity || 0).toLocaleString('en-IN')}</strong></div>
+        <div class="summary-line"><span>Amount</span><strong style="color:var(--purple-main);">₹${Number(o.finalTotal || 0).toFixed(2)}</strong></div>
       </div>
-      <div class="summary-line"><span>Order ID</span><strong>#${o.id}</strong></div>
-      <div class="summary-line"><span>Quantity</span><strong>${o.quantity.toLocaleString('en-IN')}</strong></div>
-      <div class="summary-line"><span>Amount</span><strong style="color:var(--purple-main);">₹${o.finalTotal.toFixed(2)}</strong></div>
-      <div class="summary-line"><span>UTR / Ref</span><strong>${o.utr}</strong></div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
+}
+
+async function openOrderTracking(orderId) {
+  const found = savedOrders.find(o => o.id === orderId);
+  if (!found) return;
+  activeOrder = found;
+  const backendOrder = await fetchBackendOrderStatus(orderId);
+  if (backendOrder && backendOrder.status) {
+    activeOrder.status = backendOrder.status;
+    upsertOrder(activeOrder);
+    renderOrdersHistory();
+    updateProfileStats();
+  }
+  updateTrackScreen();
+  navigateTo('tracking');
 }
 
 function updateProfileStats() {
   document.getElementById('profileTotalOrders').innerText = savedOrders.length;
-  const spent = savedOrders.reduce((sum, o) => sum + o.finalTotal, 0);
+  const spent = savedOrders.reduce((sum, o) => sum + Number(o.finalTotal || 0), 0);
   document.getElementById('profileTotalSpent').innerText = `₹${spent.toFixed(2)}`;
 }
 
